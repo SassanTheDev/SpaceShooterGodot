@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddy8dtmhjrf8x"]
+
+[ext_resource type="Script" uid="uid://d3sovm62gfpdf" path="res://Source/SpaceShooterGodot.gd" id="1_1wmxg"]
+[ext_resource type="PackedScene" uid="uid://tp5qevyxnkn3" path="res://Source/Scenes/Level1/SLevel1.tscn" id="2_flurj"]
+[ext_resource type="PackedScene" uid="uid://djhs36gxct2lv" path="res://Source/Characters/Player/Player.tscn" id="3_7ettl"]
+
+[node name="SpaceShooterGodot" type="Node"]
+script = ExtResource("1_1wmxg")
+
+[node name="scenes" type="Node" parent="."]
+
+[node name="SLevel1" parent="scenes" instance=ExtResource("2_flurj")]
+
+[node name="Player" parent="." instance=ExtResource("3_7ettl")]
+position = Vector2(978, 1042)

@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://djhs36gxct2lv"]
+
+[ext_resource type="Script" uid="uid://djsqiont15hww" path="res://Source/Characters/Player/Player.gd" id="1_jebyb"]
+[ext_resource type="Texture2D" uid="uid://bny2b7ww1m4lt" path="res://Data/Textures/Characters/Player/Mode1/PlayerBlue_Frame_01_png_processed.png" id="1_p5x07"]
+
+[sub_resource type="MeshTexture" id="MeshTexture_jebyb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_05f1j"]
+texture = SubResource("MeshTexture_jebyb")
+modulate_color = Color(0.30615, 0.000558702, 0.826562, 1)
+
+[sub_resource type="MeshTexture" id="MeshTexture_bvbv6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2fj2a"]
+texture = SubResource("MeshTexture_bvbv6")
+modulate_color = Color(0, 0.562163, 0.480013, 1)
+
+[node name="Player" type="Area2D"]
+script = ExtResource("1_jebyb")
+
+[node name="texture" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_p5x07")
+
+[node name="collision" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -61, 58, 27, -56, 27)
+
+[node name="health_bar" type="ProgressBar" parent="."]
+offset_left = -50.0
+offset_top = 60.0
+offset_right = 50.0
+offset_bottom = 85.0
+theme_override_styles/background = SubResource("StyleBoxTexture_05f1j")
+theme_override_styles/fill = SubResource("StyleBoxTexture_2fj2a")
+max_value = 5.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="bullet_1_cooldown" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="onAreaEntered"]
+[connection signal="timeout" from="bullet_1_cooldown" to="." method="onBullet1CooldownTimeout"]
